@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SkillVerse AI – Virtual Career Simulator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Authentication View -->
+  <main id="authView" class="auth-view">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark">SV</div>
+        <div>
+          <h1 class="brand-title">SkillVerse AI</h1>
+          <p class="brand-subtitle">Virtual company & career simulator</p>
+        </div>
+      </div>
+
+      <div class="auth-toggle">
+        <button id="loginTab" class="auth-toggle-btn active" data-mode="login">Login</button>
+        <button id="signupTab" class="auth-toggle-btn" data-mode="signup">Sign Up</button>
+      </div>
+
+      <form id="authForm" class="auth-form">
+        <div id="nameField" class="form-group hidden">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" type="text" placeholder="Your name" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="••••••••" required />
+        </div>
+
+        <div class="form-group two-col">
+          <div>
+            <label for="role">Target Role</label>
+            <select id="role">
+              <option value="Frontend Developer">Frontend Developer</option>
+              <option value="Backend Developer">Backend Developer</option>
+              <option value="Full Stack Developer">Full Stack Developer</option>
+              <option value="UI/UX Designer">UI/UX Designer</option>
+              <option value="Product Manager">Product Manager</option>
+            </select>
+          </div>
+          <div>
+            <label for="experience">Experience Level</label>
+            <select id="experience">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Graduate">Graduate</option>
+              <option value="Junior">Junior</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="primary-btn full-width" id="authSubmitBtn">
+          Continue to SkillVerse
+        </button>
+
+        <p class="auth-hint">
+          Mock login only – no real accounts are created.
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <!-- Main App Layout -->
+  <div id="mainApp" class="app-layout hidden">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark small">SV</div>
+        <div>
+          <div class="topbar-title">SkillVerse AI</div>
+          <div class="topbar-subtitle" id="userCompanyLabel">
+            NeoTech Labs · Intern Frontend Developer
+          </div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="career-progress">
+          <div class="career-label">
+            Career Level
+            <span id="careerStageLabel">Intern</span>
+          </div>
+          <div class="career-bar">
+            <div id="careerBarFill" class="career-bar-fill"></div>
+          </div>
+          <div class="career-steps">
+            <span>Intern</span>
+            <span>Developer</span>
+            <span>Senior</span>
+            <span>Lead</span>
+          </div>
+        </div>
+        <div class="user-pill">
+          <div class="user-avatar" id="userAvatar">JD</div>
+          <div class="user-meta">
+            <div id="userNameLabel">Demo User</div>
+            <div id="userRoleLabel" class="muted">Frontend · Beginner</div>
+          </div>
+          <button class="logout-btn" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="app-main">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <nav class="nav">
+          <button class="nav-item active" data-section="dashboard">
+            <i class="fas fa-home"></i>
+            Dashboard
+          </button>
+          <button class="nav-item" data-section="skill-path">
+            <i class="fas fa-road"></i>
+            Skill Path
+          </button>
+          <button class="nav-item" data-section="simulation">
+            <i class="fas fa-building"></i>
+            Company Simulation
+          </button>
+          <button class="nav-item" data-section="playground">
+            <i class="fas fa-code"></i>
+            Code Playground
+          </button>
+          <button class="nav-item" data-section="interview">
+            <i class="fas fa-comments"></i>
+            Interview Mastery
+          </button>
+          <button class="nav-item" data-section="mentor">
+            <i class="fas fa-robot"></i>
+            AI Mentor
+          </button>
+          <button class="nav-item" data-section="wellness">
+            <i class="fas fa-heart"></i>
+            Burnout Monitor
+          </button>
+          <button class="nav-item" data-section="profile">
+            <i class="fas fa-user"></i>
+            Work Profile
+          </button>
+          <button class="nav-item" data-section="employer">
+            <i class="fas fa-eye"></i>
+            Employer View
+          </button>
+        </nav>
+        
+        <div class="sidebar-footer">
+          <div class="motivation-quote">
+            "Progress, not perfection"
+          </div>
+          <div class="version">v1.0</div>
+        </div>
+      </aside>
+
+      <!-- Sections -->
+      <main class="content">
+        <!-- Dashboard -->
+        <section id="section-dashboard" class="section active-section">
+          <div class="section-header">
+            <h1>Virtual Company Dashboard</h1>
+            <p class="muted">Your AI-powered career simulation workspace</p>
+          </div>
+          
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2>AI Manager</h2>
+                <span class="pill pill-soft">Today</span>
+              </div>
+              <div class="manager-card">
+                <div class="manager-avatar">
+                  <i class="fas fa-robot"></i>
+                </div>
+                <div class="manager-content">
+                  <p id="managerMessage" class="manager-message">
+                    Welcome to your sprint at NeoTech Labs. Let's ship something meaningful today.
+                  </p>
+                  <ul id="managerHints" class="manager-hints"></ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Today's Sprint Task</h2>
+                <span id="sprintDeadline" class="pill pill-accent">Due in 4h</span>
+              </div>
+              <div id="sprintTaskBody" class="sprint-task-body"></div>
+              <div class="sprint-actions">
+                <button id="startSprintBtn" class="ghost-btn">Mark In Progress</button>
+                <button id="completeSprintBtn" class="primary-btn">Complete Task</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-header">
+                <h2>Quick Stats</h2>
+              </div>
+              <div class="stats-grid">
+                <div class="stat-item">
+                  <div class="stat-value" id="completedTasks">0</div>
+                  <div class="stat-label">Tasks Done</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value" id="streakDays">1</div>
+                  <div class="stat-label">Day Streak</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value" id="skillPoints">150</div>
+                  <div class="stat-label">Skill Points</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card">
+              <div class="card-header">
+                <h2>Weekly Goals</h2>
+              </div>
+              <div class="goals-list">
+                <div class="goal-item">
+                  <div class="goal-checkbox checked"></div>
+                  <div class="goal-text">Complete 3 interview practices</div>
+                </div>
+                <div class="goal-item">
+                  <div class="goal-checkbox checked"></div>
+                  <div class="goal-text">Finish 2 sprint tasks</div>
+                </div>
+                <div class="goal-item">
+                  <div class="goal-checkbox"></div>
+                  <div class="goal-text">Update work profile</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card">
+              <div class="card-header">
+                <h2>Notifications</h2>
+                <span class="pill pill-soft" id="notificationCount">2</span>
+              </div>
+              <div class="notifications-list">
+                <div class="notification">
+                  <i class="fas fa-code notification-icon"></i>
+                  <div class="notification-content">
+                    <div class="notification-title">Code review requested</div>
+                    <div class="notification-time">10 min ago</div>
+                  </div>
+                </div>
+                <div class="notification">
+                  <i class="fas fa-calendar notification-icon"></i>
+                  <div class="notification-content">
+                    <div class="notification-title">Team meeting in 30 mins</div>
+                    <div class="notification-time">25 min ago</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skill Path -->
+        <section id="section-skill-path" class="section">
+          <div class="section-header">
+            <h1>Your Learning Path</h1>
+            <p class="muted">Master the skills needed for your target role</p>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h2>Skill Path</h2>
+              <span class="muted" id="skillPathLabel">Frontend · Beginner Track</span>
+            </div>
+            <div class="path-header">
+              <div class="path-progress">
+                <div class="progress-bar">
+                  <div class="progress-fill" id="pathProgressFill"></div>
+                </div>
+                <div class="progress-text" id="pathProgressText">0% Complete</div>
+              </div>
+              <div class="path-actions">
+                <button class="ghost-btn small" id="resetPathBtn">
+                  <i class="fas fa-redo"></i> Reset Progress
+                </button>
+              </div>
+            </div>
+            <div id="skillTree" class="skill-tree"></div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h2>Recommended Resources</h2>
+            </div>
+            <div class="resources-grid">
+              <div class="resource-card">
+                <div class="resource-icon">
+                  <i class="fas fa-book"></i>
+                </div>
+                <div class="resource-content">
+                  <h3>Modern JavaScript Guide</h3>
+                  <p>Master ES6+ features and modern patterns</p>
+                  <div class="resource-meta">Free · 8 hours</div>
+                </div>
+              </div>
+              <div class="resource-card">
+                <div class="resource-icon">
+                  <i class="fas fa-video"></i>
+                </div>
+                <div class="resource-content">
+                  <h3>React Fundamentals</h3>
+                  <p>Build interactive UIs with component-based architecture</p>
+                  <div class="resource-meta">Free · 12 hours</div>
+                </div>
+              </div>
+              <div class="resource-card">
+                <div class="resource-icon">
+                  <i class="fas fa-laptop-code"></i>
+                </div>
+                <div class="resource-content">
+                  <h3>Accessibility Workshop</h3>
+                  <p>Learn to build inclusive web experiences</p>
+                  <div class="resource-meta">Free · 6 hours</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Company Simulation -->
+        <section id="section-simulation" class="section">
+          <div class="section-header">
+            <h1>Virtual Company Board</h1>
+            <p class="muted">Experience real team workflows in a simulated environment</p>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h2>Sprint Board</h2>
+              <span class="muted">To-Do · In-Progress · Done</span>
+            </div>
+            <div class="board-controls">
+              <button class="ghost-btn small" id="addTaskBtn">
+                <i class="fas fa-plus"></i> Add Task
+              </button>
+              <div class="sprint-info">
+                <span class="pill pill-soft">Sprint #24</span>
+                <span class="muted small">Ends in 3 days</span>
+              </div>
+            </div>
+            <div class="board">
+              <div class="board-column">
+                <div class="board-column-header">
+                  To-Do
+                  <span id="todoCount" class="pill pill-soft">0</span>
+                </div>
+                <div id="todoColumn" class="board-column-body"></div>
+              </div>
+              <div class="board-column">
+                <div class="board-column-header">
+                  In Progress
+                  <span id="inProgressCount" class="pill pill-soft">0</span>
+                </div>
+                <div id="inProgressColumn" class="board-column-body"></div>
+              </div>
+              <div class="board-column">
+                <div class="board-column-header">
+                  Done
+                  <span id="doneCount" class="pill pill-soft">0</span>
+                </div>
+                <div id="doneColumn" class="board-column-body"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2>Team Activity</h2>
+              </div>
+              <div class="activity-feed">
+                <div class="activity-item">
+                  <div class="activity-avatar">AI</div>
+                  <div class="activity-content">
+                    <div class="activity-text">AI Manager assigned you a new task</div>
+                    <div class="activity-time">10 minutes ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-avatar">TS</div>
+                  <div class="activity-content">
+                    <div class="activity-text">Taylor Swift completed "Fix login bug"</div>
+                    <div class="activity-time">2 hours ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-avatar">JB</div>
+                  <div class="activity-content">
+                    <div class="activity-text">John Bryant requested your code review</div>
+                    <div class="activity-time">5 hours ago</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card">
+              <div class="card-header">
+                <h2>Performance Metrics</h2>
+              </div>
+              <div class="metrics-grid">
+                <div class="metric-item">
+                  <div class="metric-value">85%</div>
+                  <div class="metric-label">Task Completion</div>
+                  <div class="metric-bar">
+                    <div class="metric-fill" style="width: 85%"></div>
+                  </div>
+                </div>
+                <div class="metric-item">
+                  <div class="metric-value">92%</div>
+                  <div class="metric-label">Code Quality</div>
+                  <div class="metric-bar">
+                    <div class="metric-fill" style="width: 92%"></div>
+                  </div>
+                </div>
+                <div class="metric-item">
+                  <div class="metric-value">78%</div>
+                  <div class="metric-label">On-time Delivery</div>
+                  <div class="metric-bar">
+                    <div class="metric-fill" style="width: 78%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Code Playground -->
+        <section id="section-playground" class="section">
+          <div class="section-header">
+            <h1>Code Playground</h1>
+            <p class="muted">Experiment with code in a safe, sandboxed environment</p>
+          </div>
+          
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2>Code Editor</h2>
+                <span class="muted">JavaScript · Client-side only</span>
+              </div>
+              <div class="editor-header">
+                <div class="editor-tabs">
+                  <div class="editor-tab active">script.js</div>
+                  <div class="editor-tab">styles.css</div>
+                  <div class="editor-tab">index.html</div>
+                </div>
+                <div class="editor-actions">
+                  <button class="ghost-btn small" id="formatCodeBtn">
+                    <i class="fas fa-broom"></i> Format
+                  </button>
+                </div>
+              </div>
+              <textarea id="codeEditor" class="code-editor" spellcheck="false" placeholder="// Start coding here...">
+// Welcome to SkillVerse Code Playground
+// Try editing this function and run it
+
+function calculateFactorial(n) {
+  if (n < 0) return "Invalid input";
+  if (n === 0 || n === 1) return 1;
+  
+  let result = 1;
+  for (let i = 2; i <= n; i++) {
+    result *= i;
+  }
+  return result;
+}
+
+// Test the function
+console.log("Factorial of 5:", calculateFactorial(5));
+console.log("Factorial of 0:", calculateFactorial(0));
+
+// Challenge: Implement a recursive factorial function
+function recursiveFactorial(n) {
+  // Your code here
+  if (n < 0) return "Invalid input";
+  if (n === 0 || n === 1) return 1;
+  return n * recursiveFactorial(n - 1);
+}
+
+console.log("Recursive factorial of 7:", recursiveFactorial(7));</textarea>
+              <div class="playground-actions">
+                <button id="runCodeBtn" class="ghost-btn">
+                  <i class="fas fa-play"></i> Run Code
+                </button>
+                <button id="submitCodeBtn" class="primary-btn">
+                  <i class="fas fa-paper-plane"></i> Submit for Review
+                </button>
+                <button id="clearCodeBtn" class="ghost-btn">
+                  <i class="fas fa-trash"></i> Clear
+                </button>
+              </div>
+            </div>
+            
+            <div class="card">
+              <div class="card-header">
+                <h2>Output Console</h2>
+                <button class="ghost-btn small" id="clearConsoleBtn">
+                  <i class="fas fa-eraser"></i> Clear
+                </button>
+              </div>
+              <div class="console-header">
+                <div class="console-tabs">
+                  <div class="console-tab active">Output</div>
+                  <div class="console-tab">Errors</div>
+                  <div class="console-tab">Tests</div>
+                </div>
+              </div>
+              <pre id="codeOutput" class="console-output">
+> Welcome to SkillVerse Code Playground
+> Ready to execute your JavaScript code
+> Try clicking "Run Code" to see the output</pre>
+              
+              <div class="console-footer">
+                <div class="console-info">
+                  <span class="console-status">
+                    <i class="fas fa-circle status-idle"></i> Ready
+                  </span>
+                  <span class="muted small">Last run: Never</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h2>Code Challenges</h2>
+              <span class="muted">Practice with real-world problems</span>
+            </div>
+            <div class="challenges-grid">
+              <div class="challenge-card">
+                <div class="challenge-difficulty easy">Easy</div>
+                <h3>Array Manipulation</h3>
+                <p>Implement a function that returns the sum of all positive numbers in an array</p>
+                <button class="ghost-btn small">Try Challenge</button>
+              </div>
+              <div class="challenge-card">
+                <div class="challenge-difficulty medium">Medium</div>
+                <h3>String Reversal</h3>
+                <p>Create a function that reverses a string without using built-in reverse methods</p>
+                <button class="ghost-btn small">Try Challenge</button>
+              </div>
+              <div class="challenge-card">
+                <div class="challenge-difficulty hard">Hard</div>
+                <h3>Data Validation</h3>
+                <p>Build a form validator that checks email, password, and phone number formats</p>
+                <button class="ghost-btn small">Try Challenge</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interview Mastery -->
+        <section id="section-interview" class="section">
+          <div class="section-header">
+            <h1>Interview Mastery</h1>
+            <p class="muted">Practice real company interview styles with AI feedback</p>
+          </div>
+          
+          <div class="card">
+            <div class="card-header spread">
+              <div>
+                <h2>Interview Practice</h2>
+                <span class="muted">Simulate different company cultures</span>
+              </div>
+              <div class="form-inline">
+                <label for="companyType">Company Style</label>
+                <select id="companyType">
+                  <option value="startup">Startup (Fast-paced)</option>
+                  <option value="product">Product Company (User-focused)</option>
+                  <option value="mnc">MNC (Structured)</option>
+                  <option value="faang">FAANG (Algorithm-heavy)</option>
+                </select>
+                <button id="nextQuestionBtn" class="ghost-btn">
+                  <i class="fas fa-forward"></i> Next Question
+                </button>
+              </div>
+            </div>
+            
+            <div class="interview-stats">
+              <div class="stat-box">
+                <div class="stat-value" id="interviewScore">0</div>
+                <div class="stat-label">Average Score</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="questionsAnswered">0</div>
+                <div class="stat-label">Questions Answered</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="timePracticed">0</div>
+                <div class="stat-label">Minutes Practiced</div>
+              </div>
+            </div>
+            
+            <div class="interview-body">
+              <div class="interview-question-container">
+                <div class="question-header">
+                  <span class="pill pill-soft" id="questionType">Behavioral</span>
+                  <span class="muted small" id="questionDifficulty">Medium</span>
+                </div>
+                <div class="interview-question" id="interviewQuestion">
+                  Click "Next Question" to start your interview practice session.
+                </div>
+                <div class="question-hint">
+                  <i class="fas fa-lightbulb"></i>
+                  <span id="questionHint">Think about structure: Situation, Task, Action, Result</span>
+                </div>
+              </div>
+              
+              <div class="answer-section">
+                <div class="answer-header">
+                  <h3>Your Answer</h3>
+                  <div class="answer-tools">
+                    <button class="tool-btn" id="formatAnswerBtn" title="Format answer">
+                      <i class="fas fa-paragraph"></i>
+                    </button>
+                    <button class="tool-btn" id="speakAnswerBtn" title="Read aloud">
+                      <i class="fas fa-volume-up"></i>
+                    </button>
+                  </div>
+                </div>
+                <textarea id="interviewAnswer" class="interview-answer" placeholder="Type your answer here... You can use bullet points or paragraphs."></textarea>
+                <div class="answer-footer">
+                  <div class="word-count">
+                    <span id="wordCount">0</span> words
+                  </div>
+                  <div class="interview-actions">
+                    <button id="submitAnswerBtn" class="primary-btn">
+                      <i class="fas fa-paper-plane"></i> Submit Answer
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div id="interviewFeedback" class="interview-feedback hidden">
+                <div class="feedback-header">
+                  <h3>AI Feedback</h3>
+                  <div class="feedback-score">
+                    Score: <span id="feedbackScore">0</span>/100
+                  </div>
+                </div>
+                <div class="feedback-content">
+                  <div class="feedback-section">
+                    <h4>Strengths</h4>
+                    <ul id="strengthsList"></ul>
+                  </div>
+                  <div class="feedback-section">
+                    <h4>Areas to Improve</h4>
+                    <ul id="improvementsList"></ul>
+                  </div>
+                  <div class="feedback-section">
+                    <h4>Sample Answer</h4>
+                    <p id="sampleAnswer"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2>Interview Tips</h2>
+              </div>
+              <div class="tips-list">
+                <div class="tip-item">
+                  <div class="tip-icon">
+                    <i class="fas fa-brain"></i>
+                  </div>
+                  <div class="tip-content">
+                    <h3>Think Aloud</h3>
+                    <p>Explain your thought process during technical questions</p>
+                  </div>
+                </div>
+                <div class="tip-item">
+                  <div class="tip-icon">
+                    <i class="fas fa-clock"></i>
+                  </div>
+                  <div class="tip-content">
+                    <h3>Time Management</h3>
+                    <p>Allocate time for clarification, solution, and testing</p>
+                  </div>
+                </div>
+                <div class="tip-item">
+                  <div class="tip-icon">
+                    <i class="fas fa-question-circle"></i>
+                  </div>
+                  <div class="tip-content">
+                    <h3>Ask Questions</h3>
+                    <p>Clarify requirements before jumping to solutions</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card">
+              <div class="card-header">
+                <h2>Progress Over Time</h2>
+              </div>
+              <div class="progress-chart">
+                <canvas id="interviewProgressChart" width="400" height="200"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI Mentor -->
+        <section id="section-mentor" class="section">
+          <div class="section-header">
+            <h1>AI Mentor</h1>
+            <p class="muted">Get personalized guidance for your career journey</p>
+          </div>
+          
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2>Chat with Mentor</h2>
+                <span class="muted">Ask about career, code, or habits</span>
+              </div>
+              <div id="mentorChat" class="chat-window">
+                <div class="chat-message">
+                  <div class="chat-avatar mentor">
+                    <i class="fas fa-robot"></i>
+                  </div>
+                  <div class="chat-content">
+                    <div class="chat-bubble mentor">
+                      Hi! I'm your SkillVerse AI Mentor. I'm here to help you with career guidance, technical questions, or anything about your learning journey. What would you like to discuss today?
+                    </div>
+                    <div class="chat-meta">
+                      AI Mentor · Just now
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="chat-input">
+                <input id="mentorInput" type="text" placeholder="Ask your mentor anything..." />
+                <button id="mentorSendBtn" class="primary-btn">
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+              <div class="quick-questions">
+                <span class="small muted">Try asking:</span>
+                <button class="quick-question" data-question="How can I improve my problem-solving skills?">
+                  Problem-solving tips
+                </button>
+                <button class="quick-question" data-question="What should I learn next as a frontend developer?">
+                  Learning roadmap
+                </button>
+                <button class="quick-question" data-question="How do I prepare for technical interviews?">
+                  Interview prep
+                </button>
+              </div>
+            </div>
+            
+            <div class="card">
+              <div class="card-header">
+                <h2>Growth Insights</h2>
+                <button class="ghost-btn small" id="refreshInsightsBtn">
+                  <i class="fas fa-sync-alt"></i>
+                </button>
+              </div>
+              <div class="insights-container">
+                <div class="insight-card">
+                  <div class="insight-icon primary">
+                    <i class="fas fa-chart-line"></i>
+                  </div>
+                  <div class="insight-content">
+                    <h3>Consistency Score</h3>
+                    <div class="insight-value">78%</div>
+                    <p>You're practicing regularly. Keep it up!</p>
+                  </div>
+                </div>
+                
+                <div class="insight-card">
+                  <div class="insight-icon accent">
+                    <i class="fas fa-lightbulb"></i>
+                  </div>
+                  <div class="insight-content">
+                    <h3>Learning Velocity</h3>
+                    <div class="insight-value">Fast</div>
+                    <p>You're picking up new concepts quickly</p>
+                  </div>
+                </div>
+                
+                <div class="insight-card">
+                  <div class="insight-icon warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                  </div>
+                  <div class="insight-content">
+                    <h3>Attention Area</h3>
+                    <div class="insight-value">Code Quality</div>
+                    <p>Focus on writing cleaner, more maintainable code</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="mentor-tips">
+                <h3>Weekly Focus Areas</h3>
+                <ul id="growthSummary" class="growth-list">
+                  <li>Practice system design principles</li>
+                  <li>Improve code documentation habits</li>
+                  <li>Learn one new JavaScript feature daily</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h2>Career Roadmap</h2>
+              <span class="muted">Your path from current role to senior level</span>
+            </div>
+            <div class="roadmap">
+              <div class="roadmap-stage current">
+                <div class="stage-icon">
+                  <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="stage-content">
+                  <h3>Current: Junior Developer</h3>
+                  <p>Focus on mastering fundamentals and completing tasks independently</p>
+                  <div class="stage-skills">
+                    <span class="skill-tag">HTML/CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Git Basics</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="roadmap-stage">
+                <div class="stage-icon">
+                  <i class="fas fa-code"></i>
+                </div>
+                <div class="stage-content">
+                  <h3>Next: Mid-Level Developer</h3>
+                  <p>Take ownership of features, mentor juniors, contribute to architecture</p>
+                  <div class="stage-skills">
+                    <span class="skill-tag">React/Vue</span>
+                    <span class="skill-tag">Testing</span>
+                    <span class="skill-tag">API Design</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="roadmap-stage">
+                <div class="stage-icon">
+                  <i class="fas fa-crown"></i>
+                </div>
+                <div class="stage-content">
+                  <h3>Goal: Senior Developer</h3>
+                  <p>Drive technical strategy, lead projects, influence team culture</p>
+                  <div class="stage-skills">
+                    <span class="skill-tag">System Design</span>
+                    <span class="skill-tag">Leadership</span>
+                    <span class="skill-tag">Mentoring</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Burnout Monitor -->
+        <section id="section-wellness" class="section">
+          <div class="section-header">
+            <h1>Wellness & Burnout Monitor</h1>
+            <p class="muted">Balance progress and rest for sustainable growth</p>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h2>Stress & Wellness Dashboard</h2>
+              <span class="muted">Track your mental load and get actionable insights</span>
+            </div>
+            <div class="wellness-grid">
+              <div class="wellness-meter">
+                <div class="wellness-label">
+                  Current Stress Level
+                  <span id="stressLabel" class="pill pill-soft">Calm</span>
+                </div>
+                <div class="stress-bar">
+                  <div id="stressBarFill" class="stress-bar-fill"></div>
+                </div>
+                <div class="stress-markers">
+                  <span>Calm</span>
+                  <span>Focused</span>
+                  <span>Stressed</span>
+                  <span>Burnout Risk</span>
+                </div>
+                
+                <div class="wellness-tip" id="motivationMessage">
+                  <i class="fas fa-heart"></i>
+                  <p>You're in a healthy zone. Keep learning in focused blocks with regular breaks.</p>
+                </div>
+                
+                <div class="wellness-actions">
+                  <button id="reduceWorkloadBtn" class="primary-btn">
+                    <i class="fas fa-coffee"></i> Simulate Taking a Break
+                  </button>
+                  <button id="meditationBtn" class="ghost-btn">
+                    <i class="fas fa-spa"></i> Quick Meditation
+                  </button>
+                </div>
+              </div>
+              
+              <div class="wellness-side">
+                <div class="wellness-card">
+                  <h3>Workload Analysis</h3>
+                  <div class="notice-card" id="workloadNotice">
+                    <i class="fas fa-check-circle"></i>
+                    <div>Current workload looks sustainable. No action required.</div>
+                  </div>
+                </div>
+                
+                <div class="wellness-card">
+                  <h3>Weekly Patterns</h3>
+                  <div class="pattern-chart">
+                    <canvas id="stressPatternChart" width="300" height="150"></canvas>
+                  </div>
+                </div>
+                
+                <div class="wellness-card">
+                  <h3>Quick Wellness Tips</h3>
+                  <ul class="wellness-tips">
+                    <li>
+                      <i class="fas fa-walking"></i>
+                      <span>Take a 5-minute walk every hour</span>
+                    </li>
+                    <li>
+                      <i class="fas fa-glass-water"></i>
+                      <span>Stay hydrated throughout the day</span>
+                    </li>
+                    <li>
+                      <i class="fas fa-moon"></i>
+                      <span>Ensure 7-8 hours of sleep nightly</span>
+                    </li>
+                    <li>
+                      <i class="fas fa-users"></i>
+                      <span>Connect with peers regularly</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2>Productivity Insights</h2>
+              </div>
+              <div class="productivity-metrics">
+                <div class="metric-circle">
+                  <div class="circle-chart">
+                    <svg width="100" height="100" viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="45" fill="none" stroke="#e5e7eb" stroke-width="8"></circle>
+                      <circle cx="50" cy="50" r="45" fill="none" stroke="#21a179" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="85" stroke-linecap="round" transform="rotate(-90 50 50)"></circle>
+                    </svg>
+                    <div class="circle-value">70%</div>
+                  </div>
+                  <div class="circle-label">Focus Time</div>
+                </div>
+                
+                <div class="metric-circle">
+                  <div class="circle-chart">
+                    <svg width="100" height="100" viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="45" fill="none" stroke="#e5e7eb" stroke-width="8"></circle>
+                      <circle cx="50" cy="50" r="45" fill="none" stroke="#1c6ed5" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="113" stroke-linecap="round" transform="rotate(-90 50 50)"></circle>
+                    </svg>
+                    <div class="circle-value">60%</div>
+                  </div>
+                  <div class="circle-label">Task Completion</div>
+                </div>
+                
+                <div class="metric-circle">
+                  <div class="circle-chart">
+                    <svg width="100" height="100" viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="45" fill="none" stroke="#e5e7eb" stroke-width="8"></circle>
+                      <circle cx="50" cy="50" r="45" fill="none" stroke="#e55353" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="198" stroke-linecap="round" transform="rotate(-90 50 50)"></circle>
+                    </svg>
+                    <div class="circle-value">30%</div>
+                  </div>
+                  <div class="circle-label">Distraction Level</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card">
+              <div class="card-header">
+                <h2>Mindfulness Exercises</h2>
+              </div>
+              <div class="exercises-list">
+                <div class="exercise-card">
+                  <div class="exercise-icon">
+                    <i class="fas fa-wind"></i>
+                  </div>
+                  <div class="exercise-content">
+                    <h3>Breathing Exercise</h3>
+                    <p>4-7-8 breathing technique for stress relief</p>
+                    <button class="ghost-btn small">Start</button>
+                  </div>
+                </div>
+                
+                <div class="exercise-card">
+                  <div class="exercise-icon">
+                    <i class="fas fa-eye"></i>
+                  </div>
+                  <div class="exercise-content">
+                    <h3>20-20-20 Rule</h3>
+                    <p>Reduce eye strain during screen time</p>
+                    <button class="ghost-btn small">Start Timer</button>
+                  </div>
+                </div>
+                
+                <div class="exercise-card">
+                  <div class="exercise-icon">
+                    <i class="fas fa-pencil-alt"></i>
+                  </div>
+                  <div class="exercise-content">
+                    <h3>Gratitude Journal</h3>
+                    <p>Write down 3 positive things from today</p>
+                    <button class="ghost-btn small">Open Journal</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Work Profile -->
+        <section id="section-profile" class="section">
+          <div class="section-header">
+            <h1>Your Work Profile</h1>
+            <p class="muted">Track your skills, projects, and professional growth</p>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h2>Professional Summary</h2>
+              <button class="ghost-btn small" id="editProfileBtn">
+                <i class="fas fa-edit"></i> Edit
+              </button>
+            </div>
+            <div class="profile-summary">
+              <div class="profile-avatar-large" id="profileAvatar">JD</div>
+              <div class="profile-info">
+                <h2 id="profileName">Demo User</h2>
+                <div class="profile-title" id="profileTitle">Frontend Developer · Beginner</div>
+                <div class="profile-bio" id="profileBio">
+                  Passionate about building accessible, user-friendly web applications. Currently focused on mastering modern JavaScript and React ecosystem. Strong believer in continuous learning and clean code practices.
+                </div>
+                <div class="profile-meta">
+                  <span><i class="fas fa-map-marker-alt"></i> Virtual Office</span>
+                  <span><i class="fas fa-building"></i> NeoTech Labs</span>
+                  <span><i class="fas fa-calendar"></i> Joined 2 months ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="profile-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Technical Skills</h3>
+              </div>
+              <div id="skillRatings" class="rating-list">
+                <!-- Dynamically generated -->
+              </div>
+              
+              <div class="skill-tags-container">
+                <h4>Skill Tags</h4>
+                <div class="skill-tags">
+                  <span class="skill-tag">HTML5</span>
+                  <span class="skill-tag">CSS3</span>
+                  <span class="skill-tag">JavaScript</span>
+                  <span class="skill-tag">React</span>
+                  <span class="skill-tag">Git</span>
+                  <span class="skill-tag">Responsive Design</span>
+                  <span class="skill-tag">UI/UX Principles</span>
+                  <span class="skill-tag">API Integration</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card">
+              <div class="card-header">
+                <h3>Soft Skills</h3>
+              </div>
+              <div class="soft-skills">
+                <div class="rating-row">
+                  <span>Communication</span>
+                  <div class="rating-bar">
+                    <div id="commScoreFill" class="rating-bar-fill"></div>
+                  </div>
+                  <span id="commScoreLabel" class="rating-value"></span>
+                </div>
+                <div class="rating-row">
+                  <span>Reliability</span>
+                  <div class="rating-bar">
+                    <div id="reliabilityScoreFill" class="rating-bar-fill"></div>
+                  </div>
+                  <span id="reliabilityScoreLabel" class="rating-value"></span>
+                </div>
+                <div class="rating-row">
+                  <span>Problem Solving</span>
+                  <div class="rating-bar">
+                    <div id="problemSolvingFill" class="rating-bar-fill"></div>
+                  </div>
+                  <span id="problemSolvingLabel" class="rating-value"></span>
+                </div>
+                <div class="rating-row">
+                  <span>Team Collaboration</span>
+                  <div class="rating-bar">
+                    <div id="collaborationFill" class="rating-bar-fill"></div>
+                  </div>
+                  <span id="collaborationLabel" class="rating-value"></span>
+                </div>
+              </div>
+              
+              <div class="card-header">
+                <h3>Project History</h3>
+                <button class="ghost-btn small" id="addProjectBtn">
+                  <i class="fas fa-plus"></i> Add
+                </button>
+              </div>
+              <div id="projectHistory" class="project-list">
+                <!-- Dynamically generated -->
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h2>AI Career Summary</h2>
+            </div>
+            <p id="aiSummary" class="ai-summary">
+              <!-- Dynamically generated -->
+            </p>
+            <div class="summary-actions">
+              <button class="ghost-btn" id="exportProfileBtn">
+                <i class="fas fa-download"></i> Export as PDF
+              </button>
+              <button class="ghost-btn" id="shareProfileBtn">
+                <i class="fas fa-share-alt"></i> Share Profile
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Employer View (Read-Only) -->
+        <section id="section-employer" class="section">
+          <div class="section-header">
+            <h1>Employer View</h1>
+            <p class="muted">See how potential employers view your profile</p>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h2>Candidate Snapshot</h2>
+              <span class="muted">Read-only view for hiring managers</span>
+            </div>
+            
+            <div class="employer-header">
+              <div class="candidate-badge">
+                <div class="badge-icon">✓</div>
+                <div class="badge-text">
+                  <div>SkillVerse AI Verified</div>
+                  <div id="badgeSub" class="muted small">
+                    Emerging talent · Consistent learning habits
+                  </div>
+                </div>
+              </div>
+              
+              <div class="employer-actions">
+                <button class="ghost-btn">
+                  <i class="fas fa-print"></i> Print
+                </button>
+                <button class="ghost-btn">
+                  <i class="fas fa-envelope"></i> Contact
+                </button>
+              </div>
+            </div>
+            
+            <div class="employer-grid">
+              <div>
+                <h3>Candidate Overview</h3>
+                <div class="overview-card">
+                  <p id="employerOverview"></p>
+                  <div class="overview-meta">
+                    <div class="meta-item">
+                      <div class="meta-label">Career Level</div>
+                      <div class="meta-value" id="employerLevel">Junior</div>
+                    </div>
+                    <div class="meta-item">
+                      <div class="meta-label">Learning Velocity</div>
+                      <div class="meta-value" id="learningVelocity">Fast</div>
+                    </div>
+                    <div class="meta-item">
+                      <div class="meta-label">Consistency Score</div>
+                      <div class="meta-value" id="consistencyScore">85%</div>
+                    </div>
+                  </div>
+                </div>
+
+                <h3>Verified Technical Skills</h3>
+                <ul id="employerSkills" class="employer-skill-list">
+                  <!-- Dynamically generated -->
+                </ul>
+              </div>
+              
+              <div>
+                <h3>Interview Performance</h3>
+                <div class="interview-performance">
+                  <p id="employerInterview"></p>
+                  <div class="performance-chart">
+                    <canvas id="employerChart" width="300" height="150"></canvas>
+                  </div>
+                </div>
+
+                <h3>Work Style Assessment</h3>
+                <div class="work-style">
+                  <div class="style-item">
+                    <div class="style-label">Independent Work</div>
+                    <div class="style-bar">
+                      <div class="style-fill" style="width: 75%"></div>
+                    </div>
+                  </div>
+                  <div class="style-item">
+                    <div class="style-label">Team Collaboration</div>
+                    <div class="style-bar">
+                      <div class="style-fill" style="width: 80%"></div>
+                    </div>
+                  </div>
+                  <div class="style-item">
+                    <div class="style-label">Adaptability</div>
+                    <div class="style-bar">
+                      <div class="style-fill" style="width: 90%"></div>
+                    </div>
+                  </div>
+                  <div class="style-item">
+                    <div class="style-label">Initiative</div>
+                    <div class="style-bar">
+                      <div class="style-fill" style="width: 70%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="employer-footer">
+              <div class="recommendation">
+                <h4>AI Hiring Recommendation</h4>
+                <div class="recommendation-content">
+                  <div class="recommendation-icon">
+                    <i class="fas fa-thumbs-up"></i>
+                  </div>
+                  <div class="recommendation-text">
+                    <p>This candidate shows strong foundational skills and consistent growth patterns. Recommended for junior roles with mentorship opportunities.</p>
+                    <div class="recommendation-tags">
+                      <span class="tag">Fast Learner</span>
+                      <span class="tag">Good Communicator</span>
+                      <span class="tag">Reliable</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- AI Interruption Modal -->
+  <div id="aiModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2><i class="fas fa-robot"></i> AI Review Checkpoint</h2>
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+      </div>
+      <p class="muted">
+        Before we submit, explain why you chose this approach. This builds your
+        reasoning skill for real interviews.
+      </p>
+      <textarea id="aiExplanation" class="modal-textarea" placeholder="Describe your thought process... Why did you choose this solution? What alternatives did you consider?"></textarea>
+      <div class="modal-actions">
+        <button id="cancelModalBtn" class="ghost-btn">Cancel</button>
+        <button id="submitModalBtn" class="primary-btn">Submit Explanation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Task Modal -->
+  <div id="taskModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2><i class="fas fa-tasks"></i> Add New Task</h2>
+        <button class="modal-close" id="closeTaskModalBtn">&times;</button>
+      </div>
+      <form id="taskForm">
+        <div class="form-group">
+          <label for="taskTitle">Task Title</label>
+          <input id="taskTitle" type="text" placeholder="e.g., Fix navigation bug" required />
+        </div>
+        <div class="form-group">
+          <label for="taskDescription">Description</label>
+          <textarea id="taskDescription" rows="3" placeholder="Describe the task details..."></textarea>
+        </div>
+        <div class="form-group two-col">
+          <div>
+            <label for="taskType">Type</label>
+            <select id="taskType">
+              <option value="feature">Feature</option>
+              <option value="bug">Bug</option>
+              <option value="improvement">Improvement</option>
+              <option value="documentation">Documentation</option>
+            </select>
+          </div>
+          <div>
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="critical">Critical</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelTaskBtn" class="ghost-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Add Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">
+    <div class="toast-content">
+      <i class="fas fa-check-circle"></i>
+      <span id="toastMessage">Action completed successfully</span>
+    </div>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
